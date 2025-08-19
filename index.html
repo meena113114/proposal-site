@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do You Love Me?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') repeat;
+      opacity: 0.07;
+      background-size: cover;
+      pointer-events: none;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 2.5rem;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+      margin-bottom: 40px;
+      z-index: 1;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      font-weight: bold;
+      transition: transform 0.2s, background 0.3s;
+      z-index: 2;
+    }
+
+    #yes {
+      background: #ff4f70;
+      color: white;
+    }
+    #yes:hover {
+      background: #ff234f;
+      transform: scale(1.1);
+    }
+
+    #no {
+      background: #444;
+      color: white;
+      position: absolute;
+    }
+
+    /* Custom popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #222;
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 0, 80, 0.6);
+      z-index: 100;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .popup h2 {
+      margin: 0 0 15px;
+      font-size: 1.8rem;
+      color: #ff4f70;
+    }
+
+    .close-btn {
+      margin-top: 15px;
+      background: #ff4f70;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -60%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Do you love me cutie? 💗</h1>
+  <button id="yes" class="btn">Yes</button>
+  <button id="no" class="btn">No</button>
+
+  <!-- Custom popup -->
+  <div id="popup" class="popup">
+    <h2>He He 🤭! I Love you too 😘</h2>
+    <button class="close-btn" onclick="closePopup()">OK</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const popup = document.getElementById("popup");
+
+    function moveButton() {
+      const screenW = window.innerWidth;
+      const screenH = window.innerHeight;
+
+      const btnW = noBtn.offsetWidth;
+      const btnH = noBtn.offsetHeight;
+      const yesRect = yesBtn.getBoundingClientRect();
+
+      let newX, newY;
+
+      do {
+        newX = Math.random() * (screenW - btnW - 20);
+        newY = Math.random() * (screenH - btnH - 20);
+      } while (
+        newY > yesRect.top - btnH && newY < yesRect.bottom + btnH &&
+        newX > yesRect.left - btnW && newX < yesRect.right + btnW
+      );
+
+      noBtn.style.left = `${newX}px`;
+      noBtn.style.top = `${newY}px`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveButton);
+
+    yesBtn.addEventListener("click", () => {
+      popup.style.display = "block"; // show custom popup
+    });
+
+    function closePopup() {
+      popup.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
